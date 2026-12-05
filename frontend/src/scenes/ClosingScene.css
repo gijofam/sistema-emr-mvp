@@ -1,3 +1,6 @@
+.scene--closing,
+.scene--closing * { -webkit-tap-highlight-color: transparent; }
+.scene--closing { -webkit-user-select: none; user-select: none; }
 .closing-typed { display: grid; white-space: pre-line; }
 .closing-typed::before { content: attr(data-text); visibility: hidden; grid-area: 1 / 1; }
 .closing-typed > span { grid-area: 1 / 1; }
