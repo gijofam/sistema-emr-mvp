@@ -2,28 +2,30 @@
 .philosophy-copy__space,
 .philosophy-copy__visible { grid-area: 1 / 1; }
 .philosophy-copy__space { visibility: hidden; }
+.scene--philosophy h1 { font-size: clamp(23px, 5.8vw, 38px); }
 
 .philosophy-stages {
-  min-height: 84px;
+  height: clamp(235px, 37vh, 325px);
   display: grid;
   place-items: center;
   font-family: Georgia, serif;
   font-size: clamp(28px, 8vw, 46px);
   letter-spacing: .06em;
 }
-.philosophy-stages span { grid-area: 1 / 1; opacity: 0; }
-.philosophy-stages span:first-child {
+.philosophy-stage { grid-area: 1 / 1; display: grid; justify-items: center; gap: clamp(6px, 1vh, 10px); opacity: 0; }
+.philosophy-stage img { display: block; width: clamp(180px, 30vh, 255px); aspect-ratio: 1; object-fit: contain; }
+.philosophy-stage:first-child span {
   color: #000;
   -webkit-text-stroke: 1px #efefec;
   text-shadow: 0 0 8px rgba(255,255,255,.12);
 }
-.philosophy-stages span:nth-child(2) { color: #5f86b5; }
-.philosophy-stages span:nth-child(3) { color: #3d4221; }
-.philosophy-stages--playing span {
+.philosophy-stage:nth-child(2) span { color: #5f86b5; }
+.philosophy-stage:nth-child(3) span { color: #3d4221; }
+.philosophy-stages--playing .philosophy-stage {
   animation: philosophy-stage-word 9s ease infinite;
 }
-.philosophy-stages--playing span:nth-child(2) { animation-delay: 3s; }
-.philosophy-stages--playing span:nth-child(3) { animation-delay: 6s; }
+.philosophy-stages--playing .philosophy-stage:nth-child(2) { animation-delay: 3s; }
+.philosophy-stages--playing .philosophy-stage:nth-child(3) { animation-delay: 6s; }
 
 .philosophy-action { visibility: hidden; }
 .philosophy-action--ready {
@@ -50,6 +52,7 @@
     gap: 12px;
     font-size: clamp(18px, 5vw, 28px);
   }
-  .philosophy-stages--playing span { opacity: 1; animation: none; }
+  .philosophy-stage img { display: none; }
+  .philosophy-stages--playing .philosophy-stage { opacity: 1; animation: none; }
   .philosophy-action--ready { animation: none; }
 }

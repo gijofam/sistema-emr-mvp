@@ -60,7 +60,7 @@ function GarmentExperience({ demo = false }) {
   const scenes = [
     <IntroScene onContinue={beginExperience} />,
     <GenerationScene onContinue={next} />,
-    <PhilosophyScene onContinue={next} />,
+    <PhilosophyScene fit={token?.startsWith('PBF-') ? 'boxy' : 'regular'} onContinue={next} />,
     <ExpectationScene unlock={experience.unlock} onComplete={completeReveal} onError={setSceneError} />,
     message && <MessageScene message={message} onContinue={next} />,
     <DecisionScene onContinue={next} />,
