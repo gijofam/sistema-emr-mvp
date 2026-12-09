@@ -1,8 +1,8 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const source = path.join(__dirname, '../src/assets/images/emr_logo_reconstruction_once.gif')
-const output = path.join(__dirname, '../src/assets/images/emr_logo_reconstruction_transparent.gif')
+const source = path.join(__dirname, '../src/assets/images/logo/emr_logo_reconstruction_once.gif')
+const output = path.join(__dirname, '../src/assets/images/logo/emr_logo_reconstruction_transparent.gif')
 const gif = fs.readFileSync(source)
 
 if (gif.toString('ascii', 0, 6) !== 'GIF89a') throw new Error('El archivo no es un GIF89a.')

@@ -9,7 +9,7 @@ const COPY = [
 ]
 const CHARACTER_MS = [80, 100, 80]
 const STAGE_CYCLE_MS = 9000
-const GARMENT_IMAGES = import.meta.glob('../assets/images/polo_*_animado_sin_fondo.gif', {
+const GARMENT_IMAGES = import.meta.glob('../assets/images/animaciones/*/polo_*_animado_sin_fondo.gif', {
   eager: true,
   import: 'default',
   query: '?url',
@@ -75,7 +75,7 @@ export function PhilosophyScene({ fit, onContinue }) {
       <h1 className="philosophy-copy" aria-label={COPY[1]}>{typed(1)}</h1>
       <div className={`philosophy-stages ${showStages ? 'philosophy-stages--playing' : ''}`} role="img" aria-label="Quiebre, renacer, evolución">
         {STAGES.map(({ name, image }) => {
-          const imagePath = `../assets/images/polo_${image}_${fit}_animado_sin_fondo.gif`
+          const imagePath = `../assets/images/animaciones/${fit}/polo_${image}_${fit}_animado_sin_fondo.gif`
           const src = GARMENT_IMAGES[imagePath]
           return <div className="philosophy-stage" key={image} aria-hidden="true"><span>{name}</span><img src={src} alt="" /></div>
         })}

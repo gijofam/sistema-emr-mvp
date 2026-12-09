@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BRAND } from '../config/brand'
 import { ContinueButton, SceneFrame } from '../components/SceneFrame'
 import { useNarrativeSequence } from '../hooks/useNarrativeSequence'
-import logoAnimation from '../assets/images/emr_logo_reconstruction_transparent.gif'
+import logoAnimation from '../assets/images/logo/emr_logo_reconstruction_transparent.gif'
 import '../scenes/IntroScene.css'
 import '../scenes/NarrativeSequence.css'
 

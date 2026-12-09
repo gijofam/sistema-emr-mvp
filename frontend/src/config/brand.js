@@ -1,5 +1,5 @@
-import logoEmr from '../assets/images/logo_emr_sf.png'
-import shareLogo from '../assets/images/logo_sd.png'
+import logoEmr from '../assets/images/logo/logo_emr_sf.png'
+import shareLogo from '../assets/images/logo/logo_sd.png'
 
 export const BRAND = {
   siteUrl: 'https://elmachorenace.com',
