@@ -18,6 +18,8 @@ import { ReferralScene } from './scenes/ReferralScene'
 import { ShareScene } from './scenes/ShareScene'
 import { WhatsappScene } from './scenes/WhatsappScene'
 import { ReferralExperience } from './referral/ReferralExperience'
+import { PublicSite } from './site/PublicSite'
+import { resolvePublicPath } from './site/routes'
 
 const readToken = () => {
   const match = window.location.pathname.match(/^\/c\/([A-Za-z0-9](?:[A-Za-z0-9-]{4,30}[A-Za-z0-9]))\/?$/)
@@ -83,6 +85,8 @@ function GarmentExperience({ demo = false }) {
 
 export default function App() {
   const pathname = window.location.pathname
+  const publicPath = resolvePublicPath(pathname)
+  if (publicPath) return <PublicSite path={publicPath} />
   if (/^\/demo\/?$/.test(pathname)) return <GarmentExperience demo />
   if (pathname === '/r' || pathname.startsWith('/r/')) {
     const match = pathname.match(/^\/r\/([^/]+)\/?$/)
