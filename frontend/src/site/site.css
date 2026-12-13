@@ -148,7 +148,7 @@ html:has(.site-mobile-menu) { overflow: hidden; }
 .site-footer nav a, .site-footer__bottom a { min-height: 32px; display: inline-flex; align-items: center; color: #bec6be; font-size: 10px; letter-spacing: .16em; text-decoration: none; }
 .site-footer nav a:hover, .site-footer__bottom a:hover { color: #fff; }
 .site-footer__bottom { grid-column: 1 / -1; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--site-line); color: #87918a; font-size: 10px; letter-spacing: .13em; }
-.site-footer__bottom div { display: flex; gap: 25px; }
+.site-footer__bottom div { display: flex; flex-wrap: wrap; gap: 8px 25px; }
 
 @keyframes site-garment-arrive { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes site-detail-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
@@ -227,6 +227,7 @@ html:has(.site-mobile-menu) { overflow: hidden; }
   .site-footer nav { gap: 3px 14px; }
   .site-footer nav a { min-height: 40px; }
   .site-footer__bottom { flex-direction: column; }
+  .site-footer__bottom div { justify-content: center; }
 }
 
 @media (max-width: 380px) {
