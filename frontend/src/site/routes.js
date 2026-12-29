@@ -8,5 +8,5 @@ export const PUBLIC_PATHS = [
 
 export function resolvePublicPath(pathname) {
   const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
-  return PUBLIC_PATHS.includes(path) ? path : null
+  return PUBLIC_PATHS.includes(path) || /^\/productos(?:\/|$)/.test(path) ? path : null
 }

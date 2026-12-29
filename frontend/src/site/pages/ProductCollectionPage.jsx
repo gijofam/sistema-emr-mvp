@@ -1,9 +1,8 @@
-import { useState } from 'react'
+import { GarmentImage } from '../GarmentImage'
 import { PRODUCT_LINES } from '../catalog'
 
 export function ProductCollectionPage({ fit }) {
   const line = PRODUCT_LINES[fit]
-  const [selected, setSelected] = useState(null)
 
   return (
     <>
@@ -16,13 +15,11 @@ export function ProductCollectionPage({ fit }) {
       <section className="site-product-section" aria-label={`Colección EMR ${line.name}`}>
         <div className="site-product-grid">
           {line.garments.map((garment, index) => {
-            const open = selected === garment.slug
-            const detailId = `detalle-${fit}-${garment.slug}`
             return (
               <article className={`site-product site-product--${garment.slug}`} key={garment.slug}>
                 <div className="site-product__visual">
                   <span className="site-product__index">0{index + 1} / 03</span>
-                  <img src={garment.image} alt={`Polo ${garment.name} ${line.name} girando; ${line.logoPlacement.toLowerCase()}`} width="309" height="309" loading="lazy" />
+                  <GarmentImage garment={garment} line={line} lazy />
                   <span className="site-product__color" style={{ '--product-color': garment.color }} aria-label={`Color ${garment.name.toLowerCase()}`} />
                 </div>
                 <div className="site-product__copy">
@@ -32,14 +29,9 @@ export function ProductCollectionPage({ fit }) {
                   <ul aria-label="Especificaciones">
                     <li>100% ALGODÓN</li><li>JERSEY 20/1</li><li>220 GSM</li>
                   </ul>
-                  <button type="button" className="site-button site-button--outline" aria-expanded={open} aria-controls={detailId} onClick={() => setSelected(open ? null : garment.slug)}>
-                    {open ? 'CERRAR DETALLE' : 'CONOCER ESTA PRENDA'} <span aria-hidden="true">{open ? '−' : '↗'}</span>
-                  </button>
-                  <div className="site-product__detail" id={detailId} hidden={!open}>
-                    <p>{garment.line}</p>
-                    <p>{line.detailCopy}</p>
-                    <p>{line.logoPlacement}.</p>
-                  </div>
+                  <a className="site-button site-button--outline" href={`${line.path}/${garment.slug}`} aria-label={`Descubre su historia, ${garment.name} ${line.name}`}>
+                    Descubre su historia <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </article>
             )

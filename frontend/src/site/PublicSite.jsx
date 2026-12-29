@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { PRODUCT_LINES } from './catalog'
+import { ProductStoryPage } from './pages/ProductStoryPage'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
@@ -16,21 +18,35 @@ const pageTitles = {
 }
 
 export function PublicSite({ path }) {
+  const fit = Object.keys(PRODUCT_LINES).find(key => {
+    const base = PRODUCT_LINES[key].path
+    return path === base || path.startsWith(base + '/')
+  })
+  const line = PRODUCT_LINES[fit]
+  const garment = line?.garments.find(item => path === `${line.path}/${item.slug}`)
+  const title = garment ? `${garment.name} · ${line.name} | EMR` : pageTitles[path] ?? 'Prenda no encontrada | EMR'
   useEffect(() => {
     const previousTitle = document.title
-    document.title = pageTitles[path]
+    document.title = title
     return () => { document.title = previousTitle }
-  }, [path])
+  }, [title])
 
-  const page = path === '/'
-    ? <HomePage />
-    : path === '/productos/regular-fit'
-      ? <ProductCollectionPage fit="regular" />
-      : path === '/productos/boxy-fit'
-        ? <ProductCollectionPage fit="boxy" />
-        : path === '/quienes-somos'
-          ? <AboutPage />
-          : <ContactPage />
+  let page
+  if (path === '/') page = <HomePage />
+  else if (path === '/quienes-somos') page = <AboutPage />
+  else if (path === '/contacto') page = <ContactPage />
+  else if (path === line?.path) page = <ProductCollectionPage fit={fit} />
+  else if (garment) page = <ProductStoryPage line={line} garment={garment} />
+  else page = (
+    <section className="site-page-intro">
+      <h1>Prenda no encontrada</h1>
+      <div className="site-button-row">
+        {(line ? [line] : Object.values(PRODUCT_LINES)).map(item => (
+          <a className="site-button" key={item.path} href={item.path}>Ver colección {item.name}</a>
+        ))}
+      </div>
+    </section>
+  )
 
   return (
     <div className="emr-site">
